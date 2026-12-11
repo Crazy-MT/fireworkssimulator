@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#050506" />
+    <title>涂鸦烟花模拟器</title>
+    <meta name="description" content="画一幅画，让它在夜空中绽放成烟花。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="涂鸦烟花模拟器" />
+    <meta property="og:title" content="涂鸦烟花模拟器" />
+    <meta property="og:description" content="画一幅画，让它在夜空中绽放成烟花。" />
+    <meta property="og:image" content="https://crazy-mt.github.io/fireworkssimulator/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./ui/mascot.png" />
+    <link href="./fonts/fonts.css" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-B9qfnHYF.js"></script>
+  </head>
+  <body data-scene="draw">
+    <main id="draw">
+      <div id="easel">
+        <header id="drawHead">
+          <button id="dUndo"></button><button id="dRedo"></button><button id="dClear"></button><button id="dPic"></button>
+          <button id="dRoom"></button><button id="dFest"></button>
+        </header>
+        <div id="sheet">
+          <canvas id="paper"></canvas>
+          <button id="dZoom" hidden>1×</button>
+          <p id="dWord"></p>
+        </div>
+        <div id="panel">
+          <div id="toolCard">
+            <div id="tools"></div>
+            <button id="dMore" class="tool"><svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14h24M10 22h24M10 30h24" /><circle cx="17" cy="14" r="3" fill="currentColor" /><circle cx="28" cy="22" r="3" fill="currentColor" /><circle cx="20" cy="30" r="3" fill="currentColor" /></svg></button>
+          </div>
+          <div id="palette"><div id="pens"></div><div id="inks"></div></div>
+          <div id="more">
+            <div id="row2"><div id="shapes"></div><label id="sizeBox"><input id="dSize" type="range" min="0" max="100" value="25" /></label></div>
+            <div id="syms"></div>
+            <div id="holds"></div>
+            <label id="steadyBox"><span id="steadyName"></span><input id="dSteady" type="range" min="0" max="100" value="30" /></label>
+          </div>
+        </div>
+        <div id="dLaunch"><button id="fire"></button><img id="kuma5" src="./ui/mascot.png" alt="" /></div>
+        <div id="typing"></div>
+        <div id="picker"></div>
+        <div id="drawer"></div>
+        <div id="kinds"></div>
+      </div>
+    </main>
+    <main id="bench">
+      <header>
+        <p id="say"></p>
+        <img id="kuma" src="./ui/mascot.png" alt="" />
+        <button id="toFest2"><img src="./ui/ball.webp" alt="" /></button>
+        <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3.5 9.5 8 14M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+      </header>
+      <div id="sizes"></div>
+      <section id="table">
+        <div id="shell">
+          <canvas id="board"></canvas>
+          <div id="modes"></div>
+          <button id="launch"></button>
+        </div>
+      </section>
+      <footer id="shelf">
+        <div id="stars"></div>
+        <p id="kind"></p>
+        <div id="colors"></div>
+      </footer>
+    </main>
+    <div id="night"></div>
+    <canvas id="sky"></canvas>
+    <main id="room">
+      <div id="roomIn">
+        <header id="roomHead"><button id="roomBack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></button><h1 id="roomTitle"></h1><span id="roomCount"></span></header>
+        <div id="roomGrid"></div>
+        <div id="one">
+          <figure id="oneFrame"><img id="onePhoto" alt="" /><figcaption id="oneDate"></figcaption></figure>
+          <button id="oneFest"></button>
+          <button id="oneSee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg><span></span></button>
+          <button id="oneEdit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 8.500 10.500 6 18l7.500-2.500L20 9zM8.500 10.500l5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg><span></span></button>
+          <button id="oneSave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 16.500V20h14v-3.500" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg><span></span></button>
+        </div>
+        <div id="roomSay">
+          <button id="roomFest"></button>
+          <button id="oneBin"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M13 15h18m-11 0v-3h4v3m-9 0 1 18h12l1-18m-9 4v10m4-10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+          <p id="roomWord"></p>
+          <img id="kuma6" src="./ui/mascot.png" alt="" />
+        </div>
+      </div>
+    </main>
+    <p id="recTag"></p>
+    <section id="result">
+      <div id="told">
+        <div id="print">
+          <img id="photo" alt="" />
+          <video id="clip" playsinline loop muted></video>
+          <div id="mark">
+            <p id="score"><span id="points"></span><span id="unit"></span></p>
+            <p id="rank"></p>
+            <button id="film" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6.5" width="12" height="11" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7" /><path d="m15.5 10.6 5-2.8v8.4l-5-2.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></svg></button>
+            <button id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 16.5V20h14v-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></svg></button>
+            <button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="17.5" cy="5.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6" /><circle cx="17.5" cy="18.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="m8.1 10.8 7.3-4.1M8.1 13.2l7.3 4.1" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></button>
+          </div>
+        </div>
+        <dl id="views"></dl>
+        <div id="verdict">
+          <img id="kuma2" src="./ui/mascot.png" alt="" />
+          <p id="word"></p>
+        </div>
+        <button id="again"></button>
+        <div id="next">
+          <button id="fresh"></button>
+          <button id="toFest"></button>
+          <button id="send"></button>
+        </div>
+      </div>
+    </section>
+    <section id="gift">
+      <div id="giftSay">
+        <img id="kuma4" src="./ui/mascot.png" alt="" />
+        <p id="giftWord"></p>
+      </div>
+      <button id="giftOpen"></button>
+    </section>
+    <div id="vshow" class="vshow" hidden>
+      <div class="vs-rays" aria-hidden="true"></div>
+      <div class="vs-stage">
+        <p id="vs-said" class="sr-only" role="status" aria-live="assertive"></p>
+        <p class="vs-cap" aria-hidden="true"></p>
+        <svg class="vs-num" viewBox="0 0 700 230" aria-hidden="true">
+          <defs>
+            <linearGradient id="vs-fill" x1="0" y1="0" x2="0" y2="1"><stop class="vs-n1" offset="0" /><stop class="vs-n2" offset="0.5" /><stop class="vs-n3" offset="1" /></linearGradient>
+            <linearGradient id="vs-gloss-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.2" stop-color="#fff" stop-opacity="0.9" /><stop offset="0.55" stop-color="#fff" stop-opacity="0" /></linearGradient>
+            <mask id="vs-gloss-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="230"><rect x="0" y="0" width="700" height="230" fill="url(#vs-gloss-fade)" /></mask>
+          </defs>
+          <g class="vs-digits" text-anchor="middle">
+            <text class="vs-n-out" x="350" y="188"></text>
+            <text class="vs-n-mid" x="350" y="188"></text>
+            <text class="vs-n-fill" x="350" y="188" fill="url(#vs-fill)"></text>
+            <text class="vs-n-gloss" x="350" y="188" mask="url(#vs-gloss-mask)"></text>
+          </g>
+        </svg>
+        <p id="vs-note" class="vs-note" aria-hidden="true"></p>
+        <div id="vs-kuma" class="vs-kuma" aria-hidden="true">
+          <span class="vs-shadow"></span>
+          <span class="vs-cloud"><svg class="vs-art" viewBox="0 0 120 104" aria-hidden="true" focusable="false"><path d="M30 60a17 17 0 0 1 1-34 23 23 0 0 1 44-8 19 19 0 0 1 21 17 13 13 0 0 1 0 25H30z" fill="#a9b3c4" stroke="#2b2420" stroke-width="5" stroke-linejoin="round"/><path d="M38 30a12 12 0 0 1 12-9" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/><g fill="#8cc4ef" stroke="#2b2420" stroke-width="2.6" stroke-linejoin="round"><path class="vs-drop d1" d="M44 70c-3 6-5 9-5 12a5 5 0 0 0 10 0c0-3-2-6-5-12z"/><path class="vs-drop d2" d="M64 74c-3 6-5 9-5 12a5 5 0 0 0 10 0c0-3-2-6-5-12z"/><path class="vs-drop d3" d="M84 70c-3 6-5 9-5 12a5 5 0 0 0 10 0c0-3-2-6-5-12z"/></g></svg></span>
+          <img class="vs-kuma-img" src="./ui/mascot.png" alt="" width="596" height="596" decoding="async" draggable="false" />
+          <span class="vs-sweat"><svg class="vs-art" viewBox="0 0 40 56" aria-hidden="true" focusable="false"><path d="M20 4C14 18 6 26 6 36a14 14 0 0 0 28 0C34 26 26 18 20 4z" fill="#8cc8f2" stroke="#2b2420" stroke-width="3.5" stroke-linejoin="round"/><ellipse cx="14.5" cy="36" rx="3.4" ry="6" fill="#fff" opacity=".85"/></svg></span>
+          <span class="vs-gloom"><i></i><i></i><i></i></span>
+          <span class="vs-hop left"><i></i><i></i></span>
+          <span class="vs-hop right"><i></i><i></i></span>
+          <div id="vs-sign" class="vs-sign"><span class="vs-poop"><svg class="vs-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30" fill="#fbe7c6"/><g stroke="#3b2214" stroke-width="2.4" stroke-linejoin="round"><path d="M22 33q0-9 9-10 2-5 7-8-1 5 2 8 4 3 2 10 0 3-10 3t-10-3z" fill="#ac6c43"/><path d="M16 42q-1-9 9-10h14q10 1 9 10 0 4-16 4t-16-4z" fill="#9a5e39"/><path d="M10 50q0-8 10-8h24q10 0 10 8t-22 8-22-8z" fill="#8b5334"/></g><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".55"><path d="M26 27q2-3 6-4"/><path d="M21 37q2-2 6-2"/><path d="M15 47q2-2 6-2"/></g><circle cx="26.5" cy="51" r="2" fill="#3b2214"/><circle cx="37.5" cy="51" r="2" fill="#3b2214"/></svg></span><span id="vs-tier" class="vs-tier"></span></div>
+          <span class="vs-paw left"></span>
+          <span class="vs-paw right"></span>
+        </div>
+      </div>
+    </div>
+    <section id="rack">
+      <div id="stage">
+        <header id="rackHead"><button id="rackBack"></button><h1 id="rackTitle"></h1></header>
+        <div id="card">
+          <div id="strip"></div>
+          <p id="trayCount"></p>
+          <div id="tray"></div>
+        </div>
+        <div id="keepBar"><p id="keepCount"></p><button id="plus"></button><button id="bin"></button></div>
+        <div id="spare"></div>
+        <div id="rackSay"><img id="kuma3" src="./ui/mascot.png" alt="" /><p id="rackWord"></p></div>
+        <button id="begin"></button>
+      </div>
+    </section>
+    <div id="fest">
+      <button id="festBack"></button>
+      <div id="queue"></div>
+      <div id="festBar">
+        <button id="auto"><span></span></button>
+        <div id="timer"></div>
+        <button id="moon"></button>
+      </div>
+    </div>
+    <div id="dark"></div>
+    <canvas id="fx"></canvas>
+  </body>
+</html>
